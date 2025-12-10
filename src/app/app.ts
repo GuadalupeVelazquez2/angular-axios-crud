@@ -1,12 +1,19 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
+import { UserListComponent } from './components/user-list/user-list'; // ⬅️ Importar componente
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [CommonModule, RouterOutlet, UserListComponent], // ⬅️ Usar UserListComponent
+  template: `
+    <div class="container">
+      <app-user-list></app-user-list>
+    </div>
+  `, // Usamos template inline para simplicidad
+  styleUrls: ['./app.css']
 })
-export class App {
-  protected readonly title = signal('user-manager-app');
+export class AppComponent {
+  title = 'user-manager-app';
 }

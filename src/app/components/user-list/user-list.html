@@ -1,0 +1,38 @@
+<div class="user-manager-app">
+  <h2>👥 Gestión de Usuarios con Angular y Axios (CRUD - JSONPlaceholder)</h2>
+  
+  <app-user-form 
+    [currentUser]="selectedUser" 
+    (userSaved)="onUserSaved()">
+  </app-user-form>
+
+  <hr>
+
+  <h3>Lista de Usuarios (READ)</h3>
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th> <th>Email</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.id }}</td>
+        <td>{{ user.name }}</td> <td>{{ user.email }}</td>
+        <td>
+          <button (click)="editUser(user)" class="btn-edit">
+            ✏️ Editar
+          </button>
+          <button (click)="deleteUser(user.id)" class="btn-delete">
+            🗑️ Eliminar
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="users.length === 0">
+        <td colspan="4">Cargando usuarios o no hay datos.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

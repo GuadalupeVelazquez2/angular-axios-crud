@@ -1,59 +1,78 @@
-# UserManagerApp
+**User Manager Application (CRUD con Angular y Axios)**
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.7.
+Este documento describe la aplicación desarrollada en Angular que implementa las cuatro operaciones fundamentales de gestión de datos: Crear, Leer, Actualizar y Eliminar (CRUD).
+La aplicación utiliza Axios como cliente HTTP para gestionar las peticiones asíncronas hacia una API REST pública.
 
-## Development server
+El proyecto está configurado bajo el esquema de Componentes Standalone (Angular 16+) y utiliza JSONPlaceholder como API de prueba.
 
-To start a local development server, run:
 
-```bash
-ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+**Requisitos del Sistema**
 
-## Code scaffolding
+Para ejecutar esta aplicación se necesita:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Node.js versión 18 o superior
 
-```bash
-ng generate component component-name
-```
+Angular CLI versión 16 o superior
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+**Instalación y Configuración**
 
-```bash
-ng generate --help
-```
+Sigue estos pasos en tu terminal para preparar y ejecutar el entorno de desarrollo:
 
-## Building
+1. Instalación de Dependencias
 
-To build the project run:
+Navega al directorio raíz del proyecto (user-manager-app) e instala las dependencias, incluyendo Axios:
 
-```bash
-ng build
-```
+npm install
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+2. Ejecución de la Aplicación
 
-## Running unit tests
+Inicia el servidor de desarrollo.
+El flag -o abrirá automáticamente la app en el navegador:
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+ng serve -o
 
-```bash
-ng test
-```
+**Uso y Funcionalidad**
 
-## Running end-to-end tests
+La aplicación estará accesible en:
 
-For end-to-end (e2e) testing, run:
+ http://localhost:4200
 
-```bash
-ng e2e
-```
+1. Acceso a Datos (READ)
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+La aplicación realiza automáticamente una solicitud GET a:
 
-## Additional Resources
+https://jsonplaceholder.typicode.com/users
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+Esto permite poblar la tabla principal con los datos iniciales.
+
+2. Operaciones CRUD
+
+La tabla y el formulario permiten ejecutar las siguientes operaciones:
+
+Operación	Método HTTP	Interfaz	Descripción
+CREATE	POST	Formulario	Envía un nuevo registro a la API
+UPDATE	PUT	Formulario	Modifica un registro existente (botón "Editar")
+DELETE	DELETE	Botón en la fila	Elimina un registro de la simulación
+
+
+
+**Importante: Naturaleza de la API (Simulación)**
+
+JSONPlaceholder es una Mock API, diseñada para pruebas.
+Por lo tanto:
+
+Los datos no son persistentes
+
+Las operaciones POST, PUT y DELETE se simulan, pero no modifican el servidor real
+
+Aunque devuelven éxito, los cambios no se guardan permanentemente
+
+Al recargar la lista, la aplicación volverá a mostrar los datos originales.
+
+Este comportamiento es normal y confirma que:
+
+La lógica del cliente HTTP funciona correctamente
+
+La interfaz reacciona a las operaciones CRUD implementadas

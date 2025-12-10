@@ -1,0 +1,31 @@
+<div class="user-form-container">
+  <h3>{{ isEditing ? 'Editar Usuario (ID: ' + userModel.id + ')' : 'Crear Nuevo Usuario' }}</h3>
+  <form (ngSubmit)="onSubmit()" #userForm="ngForm">
+    
+    <label for="name">Nombre Completo:</label>
+    <input 
+      type="text" 
+      id="name" 
+      name="name"
+      [(ngModel)]="userModel.name" 
+      required
+    >
+    <label for="email">Email:</label>
+    <input 
+      type="email" 
+      id="email" 
+      name="email"
+      [(ngModel)]="userModel.email" 
+      required
+    >
+    
+    <div class="form-actions">
+      <button type="button" (click)="resetForm()">
+        {{ isEditing ? 'Cancelar Edición' : 'Limpiar' }}
+      </button>
+      <button type="submit" [disabled]="!userForm.valid">
+        {{ isEditing ? 'Actualizar' : 'Crear' }}
+      </button>
+    </div>
+  </form>
+</div>
